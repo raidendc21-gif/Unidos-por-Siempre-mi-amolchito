@@ -99,7 +99,7 @@
   <div class="wrap" id="content">
     <div class="card">
       <h1>Unidos por Siempre</h1>
-      <p class="sub">Una carta hecha con amor por Shu Bebeshita para Shu Bebeshita 💞</p>
+      <p class="sub">Una carta hecha con amor por Erick para Giovanna 💞</p>
 
       <h2 style="font-family:'Dancing Script',cursive;">Nuestras fotos 💕</h2>
       <img src="img/giovanna.jpeg" alt="Mi Hemoshaaa">
@@ -157,61 +157,16 @@ y que no se dará por vencido y siempre cuidara a su bebeshita tiquitita que ama
 
     const el = document.getElementById('letter');
     const sigEl = document.getElementById('signature');
- let i = 0, j = 0;
+    let i = 0, j = 0;
 
     function type(){
       if(i < text.length){
         el.textContent += text.charAt(i);
         i++;
-        setTimeout(type, 22); // velocidad de escritura
+        setTimeout(type, 22);
       } else {
         typeSignature();
       }
     }
 
-    const signatureText = "Con todo mi amor, Erick, Tu Bebeshito Tiquitito";
-    function typeSignature(){
-      if(j < signatureText.length){
-        sigEl.textContent += signatureText.charAt(j);
-        j++;
-        setTimeout(typeSignature, 120); // velocidad de firma
-      }
-    }
-
-    function showHearts(){
-      const heartsContainer = document.createElement("div");
-      heartsContainer.className = "hearts";
-      document.body.appendChild(heartsContainer);
-      for(let h = 0; h < 40; h++){
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.textContent = "💖";
-        heart.style.left = Math.random()*100 + "vw";
-        heart.style.animationDelay = (Math.random()*2) + "s";
-        heartsContainer.appendChild(heart);
-      }
-      setTimeout(()=>{heartsContainer.remove();},4000);
-    }
-
-    // Abrir sobre inicial
-    const envelope = document.getElementById("envelope");
-    const startScreen = document.getElementById("startScreen");
-    envelope.addEventListener("click",()=>{
-      startScreen.style.display="none"; // ocultar pantalla inicial
-      showHearts();
-      document.getElementById("content").style.display="block"; // mostrar toda la página
-      const song = document.getElementById("song");
-      song.play().catch(()=>{});
-    });
-
-    // Botón corazón para leer carta
-    const readBtn = document.getElementById("readBtn");
-    readBtn.addEventListener("click",()=>{
-      el.textContent = "";
-      sigEl.textContent = "";
-      i = 0; j = 0;
-      type(); // iniciar efecto de máquina de escribir
-    });
-  </script>
-</body>
-</html>
+    const signatureText = "Con todo mi amor, Erick, Tu Bebeshito Tiqu
