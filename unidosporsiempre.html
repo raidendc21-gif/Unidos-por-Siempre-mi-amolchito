@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unidos por Siempre 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body{
+      margin:0; font-family:"Segoe UI",system-ui; color:#fff;
+      background:radial-gradient(1200px 600px at 20% 10%, #8b0000, #330000);
+      overflow-y: scroll;
+    }
+    .wrap{max-width:900px; margin:0 auto; padding:40px 20px; position:relative; z-index:1; display:none;}
+    .card{
+      background:#2b0d0d; border-radius:20px; padding:30px; box-shadow:0 12px 34px rgba(0,0,0,.6);
+      animation: fadeIn 2s ease;
+    }
+    h1{margin:0 0 10px; font-size:42px; font-family:'Dancing Script', cursive;}
+    .sub{color:#ffb3b3; margin-bottom:20px}
+    .letter{line-height:1.7; font-size:18px; white-space:pre-wrap; min-height:280px}
+    .sig{margin-top:26px; color:#ffcccc; font-family:'Dancing Script', cursive; font-size:28px}
+    img{width:50%; border-radius:14px; margin:16px auto; display:block;}
+    footer{margin-top:28px; color:#ff9999; font-size:13px}
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+    /* Pantalla inicial con sobre */
+    .start-screen{
+      position:fixed; inset:0; background:radial-gradient(circle,#8b0000,#330000);
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      z-index:1000;
+    }
+    .envelope{
+      width:200px; height:120px; background:#b22222;
+      position:relative; cursor:pointer; border-radius:6px; box-shadow:0 8px 20px rgba(0,0,0,.5);
+      animation: pulse 1.5s infinite;
+    }
+    .envelope:before, .envelope:after{
+      content:""; position:absolute; width:0; height:0; border-style:solid;
+    }
+    .envelope:before{
+      top:0; left:0; border-width:60px 100px 0 100px; border-color:#ff6666 transparent transparent transparent;
+    }
+    .envelope:after{
+      bottom:0; left:0; border-width:0 100px 60px 100px; border-color:transparent transparent #ff4444 transparent;
+    }
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+      100%{transform:scale(1);}
+    }
+    .open-msg{
+      margin-top:20px;
+      font-family:'Dancing Script',cursive;
+      font-size:24px;
+      color:#ffd6e8;
+      animation: blink 1.5s infinite;
+    }
+    @keyframes blink{
+      0%,100%{opacity:1;}
+      50%{opacity:0.4;}
+    }
+
+    /* Botón corazón dentro de la página */
+    .heart-button{
+      width:180px; height:180px;
+      background:#ff3366;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,.5);
+      display:flex; justify-content:center; align-items:center;
+      font-family:'Dancing Script',cursive;
+      font-size:24px; color:#fff;
+      margin:30px auto;
+      animation:pulse 1.5s infinite;
+    }
+
+    /* Corazones flotando */
+    .hearts{
+      position:fixed; inset:0; pointer-events:none; z-index:999; background:rgba(0,0,0,0.3);
+    }
+    .heart{
+      position:absolute; font-size:24px; color:pink; animation: float 3s linear forwards;
+    }
+    @keyframes float{
+      from{transform:translateY(100vh) scale(1); opacity:1;}
+      to{transform:translateY(-10vh) scale(1.5); opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantalla inicial -->
+  <div class="start-screen" id="startScreen">
+    <div class="envelope" id="envelope"></div>
+    <div class="open-msg">Para la Mejor Novia del Universo jiji 💌</div>
+  </div>
+
+  <!-- Contenido completo oculto -->
+  <div class="wrap" id="content">
+    <div class="card">
+      <h1>Unidos por Siempre</h1>
+      <p class="sub">Una carta hecha con amor por Shu Bebeshita para Shu Bebeshita 💞</p>
+
+      <h2 style="font-family:'Dancing Script',cursive;">Nuestras fotos 💕</h2>
+      <img src="img/giovanna.jpeg" alt="Mi Hemoshaaa">
+      <p>Mi Giovanna, Mi Bebeshita Tiquititaaa, la razón de mi sonrisa.</p>
+
+      <img src="img/erick.jpeg" alt="Tu Bebeshito Tiquititooo">
+      <p>Yo, siempre amando a shu bebeshita tiquitita hemoshaaa.</p>
+
+      <h2 style="font-family:'Dancing Script',cursive;">En memoria de Archy 🐾</h2>
+      <img src="img/archy.jpeg" alt="Foto de Nuestro Angelito">
+      <p>Archy siempre vivirá en nuestro corazón, y será parte de nuestra futura familia.</p>
+
+      <!-- Botón corazón para leer carta -->
+      <div class="heart-button" id="readBtn">Leer Carta</div>
+
+      <!-- Carta con efecto manuscrito -->
+      <div id="letter" class="letter"></div>
+      <p class="sig" id="signature"></p>
+
+      <footer>
+        Pronto construiremos nuestro hogar sano, con una familia hermosa y una mascota en honor a Archy.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="song" src="sparks.mp3" preload="auto"></audio>
+
+  <script>
+    const text = `Mi Bebeshita Tiquitita...
+
+Desde el 2 de noviembre de 2025 supe que nuestra historia tenía destino de infinito.
+Aunque hoy nos separe la distancia, te prometo que cada kilómetro es un recordatorio
+de lo fuerte que somos: dos corazones que se buscan, se encuentran y se eligen, una y otra vez.
+
+A veces la vida nos pone pruebas y situaciones complicadas, pero tú y yo aprendimos
+que la unión es nuestro refugio. Si alguna vez cometo un error, quiero corregirlo con hechos,
+con paciencia y presencia; porque lo que te quiero ofrecer es mi mejor versión:
+un hombre que te escucha, te cuida, te honra en lo cotidiano y sobre todo, que te ama muxisimo.
+
+Nuestro futuro ya nos espera. Pronto estaremos juntitos, comenzando nuestra historia físicamente,
+listos para forjar un ambiente sano, sin conflictos, donde tu paz sea mi prioridad
+y tu sonrisa mi dirección. Te protegeré más allá de las palabras, con respeto y ternura.
+
+En nuestra casa habrá espacio para los sueños y para una familia bella que crece con amor.
+También para una mascota que honre a Archy, a quien despedimos con muchas lágrimas el 28 de noviembre de 2025
+y recordamos con gratitud. Su memoria será alegría en nuestros paseos, luz en nuestras tardes.
+
+Gracias por elegirme. Gracias por enseñarme que el amor verdadero se construye con tiempo,
+verdad y esperanza. Lo que somos me inspira a ser mejor, y lo que seremos me llena de paz.
+
+Por todos los años que nos esperan, por lo que ya vencimos y por lo que celebraremos:
+te amo mucho y siempre tendrash aquí a tu bebeshito tiquitito que esta luchando por su vida
+y que no se dará por vencido y siempre cuidara a su bebeshita tiquitita que ama con todaaaaa shu almaaa <3`;
+
+    const el = document.getElementById('letter');
+    const sigEl = document.getElementById('signature');
+ let i = 0, j = 0;
+
+    function type(){
+      if(i < text.length){
+        el.textContent += text.charAt(i);
+        i++;
+        setTimeout(type, 22); // velocidad de escritura
+      } else {
+        typeSignature();
+      }
+    }
+
+    const signatureText = "Con todo mi amor, Erick, Tu Bebeshito Tiquitito";
+    function typeSignature(){
+      if(j < signatureText.length){
+        sigEl.textContent += signatureText.charAt(j);
+        j++;
+        setTimeout(typeSignature, 120); // velocidad de firma
+      }
+    }
+
+    function showHearts(){
+      const heartsContainer = document.createElement("div");
+      heartsContainer.className = "hearts";
+      document.body.appendChild(heartsContainer);
+      for(let h = 0; h < 40; h++){
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💖";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.animationDelay = (Math.random()*2) + "s";
+        heartsContainer.appendChild(heart);
+      }
+      setTimeout(()=>{heartsContainer.remove();},4000);
+    }
+
+    // Abrir sobre inicial
+    const envelope = document.getElementById("envelope");
+    const startScreen = document.getElementById("startScreen");
+    envelope.addEventListener("click",()=>{
+      startScreen.style.display="none"; // ocultar pantalla inicial
+      showHearts();
+      document.getElementById("content").style.display="block"; // mostrar toda la página
+      const song = document.getElementById("song");
+      song.play().catch(()=>{});
+    });
+
+    // Botón corazón para leer carta
+    const readBtn = document.getElementById("readBtn");
+    readBtn.addEventListener("click",()=>{
+      el.textContent = "";
+      sigEl.textContent = "";
+      i = 0; j = 0;
+      type(); // iniciar efecto de máquina de escribir
+    });
+  </script>
+</body>
+</html>
